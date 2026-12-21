@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#c9abef"><title>Cenerentola e il ballo magico</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui;background:#faf0ff;color:#613981;text-align:center}main{max-width:670px;margin:auto;padding:12px}.back{display:inline-block;margin:8px;color:#6b3b99;font-weight:bold}h1{font-size:clamp(1.5rem,5vw,2.1rem);margin:10px}svg{display:block;width:100%;border-radius:24px;border:5px solid white;box-shadow:0 8px 20px #9b72bd45}button{border:0;border-radius:18px;background:#8252be;color:white;padding:15px 10px;font-size:17px;font-weight:700;cursor:pointer;touch-action:manipulation}button:focus-visible{outline:3px solid #efae39}.top,.moves{display:flex;gap:8px;align-items:center;justify-content:space-between}.moves button{flex:1}.score{font-size:1.25rem;font-weight:800}.message{font-weight:bold;font-size:1.4rem;min-height:62px;padding:16px 0}.spin{animation:spin .85s ease;transform-box:fill-box;transform-origin:center}.bounce{animation:bounce .6s ease}@keyframes spin{50%{transform:scaleX(-1) translateY(-10px)}}@keyframes bounce{50%{transform:translateY(-13px)}}@media(max-width:450px){button{font-size:15px;padding:12px 5px}}
+</style></head>
+<body><main><a class="back" href="../../">🏠 Tutti i giochi</a><h1>👑 Cenerentola e il ballo magico</h1><div class="top"><div class="score" id="score">⭐ 0/10</div><button id="music" aria-pressed="false">🎵 Musica: OFF</button></div>
+<svg viewBox="0 0 360 310" role="img" aria-label="Cenerentola con vestito azzurro e capelli biondi balla con il principe nel castello">
+<defs><linearGradient id="wall" x2="0" y2="1"><stop stop-color="#b39bdc"/><stop offset="1" stop-color="#fbe1ed"/></linearGradient><linearGradient id="dress"><stop stop-color="#70b8f5"/><stop offset=".5" stop-color="#dbf9ff"/><stop offset="1" stop-color="#73b9f4"/></linearGradient></defs>
+<rect width="360" height="310" fill="url(#wall)"/>
+<g fill="#4a477d" stroke="#f0ce84" stroke-width="5"><path d="M22 215V83a40 40 0 0 1 80 0v132Z"/><path d="M140 215V83a40 40 0 0 1 80 0v132Z"/><path d="M258 215V83a40 40 0 0 1 80 0v132Z"/></g>
+<g fill="#fff5bb"><circle cx="65" cy="73" r="13"/><circle cx="165" cy="77" r="3"/><circle cx="197" cy="108" r="2"/><circle cx="290" cy="65" r="3"/><circle cx="312" cy="115" r="2"/></g>
+<path d="M0 0H120Q85 38 15 92L0 140ZM360 0H240Q275 38 345 92L360 140Z" fill="#99509b"/>
+<path d="M0 215H360V310H0Z" fill="#f3dccb"/>
+<g stroke="#c8aa9e" opacity=".6"><path d="M0 250H360M0 283H360M180 215L20 310M180 215L100 310M180 215L260 310M180 215L340 310"/></g>
+<ellipse cx="180" cy="267" rx="120" ry="25" fill="#d9b2e8" stroke="#fce8a5" stroke-width="3"/>
+<g stroke="#e9bd64" stroke-width="3" fill="none"><path d="M180 0V24M150 25Q150 48 180 48Q210 48 210 25M165 17V40M195 17V40"/></g>
+<g fill="#fff5bb"><circle cx="150" cy="25" r="5"/><circle cx="165" cy="17" r="5"/><circle cx="195" cy="17" r="5"/><circle cx="210" cy="25" r="5"/></g>
+<g id="position"><g id="dancers">
+<g transform="translate(113 111)">
+<path d="M-23 23Q-32-14 0-17Q33-13 25 40L14 56H-20Z" fill="#eab83d"/>
+<circle cy="9" r="22" fill="#ffdbbd"/>
+<path d="M-22 4Q-27-23 0-18Q23-21 24 6Q5 0-3-10Q-8 1-22 4" fill="#f3cb4d"/>
+<path d="M-15-16L-13-30L-4-22L2-34L9-22L17-29L17-15Z" fill="#ffdf77" stroke="#d7a24e"/>
+<circle cx="2" cy="-24" r="3" fill="#70c5ff"/>
+<g fill="#4674a3"><ellipse cx="-8" cy="10" rx="2.5" ry="3.5"/><ellipse cx="8" cy="10" rx="2.5" ry="3.5"/></g>
+<path d="M-5 20Q0 25 6 19" fill="none" stroke="#c66b78" stroke-width="2"/>
+<path d="M-15 40L-30 48L-25 62M16 40L31 48L56 61" stroke="#ffdbbd" stroke-width="9" stroke-linecap="round" fill="none"/>
+<circle cx="-24" cy="43" r="10" fill="#a8e7ff"/><circle cx="24" cy="43" r="10" fill="#a8e7ff"/>
+<path d="M-17 36L0 44L17 36L12 72Q43 102 53 148Q0 166-53 148Q-43 102-12 72Z" fill="url(#dress)" stroke="#76b7e5"/>
+<path d="M-12 72Q-20 110-24 154M12 72Q20 110 24 154M0 75V157" stroke="#e1f7ff" stroke-width="2" fill="none"/>
+<path d="M-15 70Q0 78 15 70" stroke="#e6faff" stroke-width="5" fill="none"/>
+<g fill="white"><path d="M-28 116l3-7 3 7-3 7Z"/><path d="M26 137l3-7 3 7-3 7Z"/><circle cx="6" cy="102" r="2"/><circle cx="-9" cy="143" r="2"/></g>
+</g>
+<g transform="translate(239 113)">
+<path d="M-17 94L-19 145H-5L0 105L8 145H22L17 94" fill="#3c507c"/>
+<path d="M-20 145H-5V154H-28Q-30 149-20 145M8 145H22L30 154H8Z" fill="#303348"/>
+<path d="M-19 34L-28 47L-15 99H19L27 47L15 34Z" fill="#fff8e9" stroke="#d9b26a" stroke-width="2"/>
+<path d="M-17 38L17 83L20 67L-5 35Z" fill="#669dd9"/>
+<path d="M-24 45L-42 61L-70 59M24 45L34 73L23 84" stroke="#fff8e9" stroke-width="12" stroke-linecap="round" fill="none"/>
+<circle cx="-70" cy="59" r="6" fill="#ffdbbd"/><circle cx="23" cy="84" r="6" fill="#ffdbbd"/>
+<path d="M-31 44H-18M18 44H31" stroke="#e0b75e" stroke-width="6"/>
+<circle cy="8" r="22" fill="#ffdbbd"/>
+<path d="M-22 8Q-29-24 1-17Q26-21 23 9L15-6Q-3 4-15-5Z" fill="#85543c"/>
+<path d="M-13-16L-15-29L-5-23L0-33L7-23L16-29L13-16Z" fill="#ffdf77" stroke="#d7a24e"/>
+<g fill="#594e63"><ellipse cx="-8" cy="10" rx="2.5" ry="3.5"/><ellipse cx="8" cy="10" rx="2.5" ry="3.5"/></g>
+<path d="M-5 20Q0 25 6 19" fill="none" stroke="#b86c69" stroke-width="2"/>
+<g fill="#d5aa51"><circle cx="2" cy="49" r="2"/><circle cx="2" cy="64" r="2"/><circle cx="2" cy="80" r="2"/></g>
+</g></g></g>
+<g id="sparkles"></g>
+</svg>
+<div class="message" id="message" aria-live="polite">Balla con il principe! 🩵</div>
+<div class="moves"><button id="left">⬅️ Sinistra</button><button id="twirl">✨ Gira!</button><button id="right">Destra ➡️</button></div>
+<button id="restart" style="display:none;width:100%;margin-top:12px">🔄 Balla ancora!</button>
+</main><script src="game.js"></script></body></html>
