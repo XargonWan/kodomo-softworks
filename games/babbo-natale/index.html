@@ -43,4 +43,17 @@ document.addEventListener('keydown',e=>{
  if(handled)e.preventDefault();
 });
 })();
-</script></html>
+</script>
+<script>
+(()=>{const keys={ArrowLeft:'[data-d="-1"]',ArrowRight:'[data-d="1"]',ArrowDown:'[data-d="0"]',ArrowUp:'[data-d="0"]',' ':'[data-d="0"]',r:'#reset'};
+document.addEventListener('keydown',e=>{
+if(e.altKey||e.ctrlKey||e.metaKey||e.target.closest('input,textarea,select,[contenteditable]'))return;
+if((e.key===' '||e.key==='Enter')&&e.target.closest('button,a'))return;
+const selector=keys[e.key.length===1?e.key.toLowerCase():e.key];
+if(!selector)return;
+e.preventDefault();const button=document.querySelector(selector);if(button&&!button.disabled)button.click();
+});
+const hint=document.createElement('p');hint.textContent="⌨️ Frecce: scendi e spostati · R: ricomincia · Tab: scegli un pulsante · Invio: attiva";hint.style.cssText='font:14px system-ui;text-align:center;padding:8px';(document.querySelector('main')||document.body).append(hint);
+})();
+</script>
+</html>
