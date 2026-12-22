@@ -1,43 +1,52 @@
 <!doctype html>
-<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>La principessa delle caramelle musicali</title></head><body>
-<div style="background:#fff0fa;color:#922567;border-radius:20px;padding:12px;text-align:center;font-family:system-ui">
-<h3 style="margin:5px">👑 Il regno delle caramelle</h3>
-<button id="music" style="font-size:18px;padding:8px 18px">🎵 Accendi la musica</button>
-<div id="score" style="padding:8px;font-weight:bold">🍬 0 / 15</div>
-<canvas id="game" width="600" height="340" style="width:100%;border-radius:16px;touch-action:none"></canvas>
-<div style="display:flex;align-items:center;justify-content:center;gap:22px;margin-top:8px">
-<div style="display:grid;grid-template-columns:repeat(3,56px);gap:4px">
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>La principessa delle caramelle</title></head><body>
+<div style="background:#fff0fa;color:#932667;border-radius:20px;padding:12px;text-align:center;font-family:system-ui">
+<h3 style="margin:5px">👑 Il mondo delle caramelle</h3>
+<div id="score" style="font-weight:bold;padding:8px">🍬 0 / 15</div>
+<canvas id="world" width="600" height="340" style="width:100%;border-radius:16px;touch-action:none"></canvas>
+<div style="display:flex;align-items:center;justify-content:center;gap:25px;margin-top:10px">
+<div style="display:grid;grid-template-columns:repeat(3,56px);gap:5px">
 <span></span><button data-d="0,-1">⬆️</button><span></span>
 <button data-d="-1,0">⬅️</button><button data-d="0,1">⬇️</button><button data-d="1,0">➡️</button>
 </div>
-<button id="magic" style="height:90px;padding:12px">🪄 Magia!</button>
+<button id="spell" style="height:90px;padding:12px">🪄 Magia!</button>
 </div>
-<p id="msg">Raccogli tutte le caramelle!</p>
-<button id="reset" style="display:none;margin:auto;padding:12px">Gioca ancora!</button>
+<p id="message">Raccogli tutte le caramelle!</p>
+<button id="again" style="display:none;margin:auto;padding:12px">Gioca ancora!</button>
 </div>
 <style>
-button{background:#efb3e4;border:2px solid white;border-radius:14px;min-height:48px;color:#76215d;font-size:23px;touch-action:none;cursor:pointer}button:active{background:#cba1f4}
-body{margin:8px;max-width:760px;margin-inline:auto} @media(max-width:380px){#magic{font-size:18px;padding:6px!important}}
+button{background:#edb3e8;border:2px solid #fff;border-radius:14px;min-height:54px;font-size:23px;color:#76215d;touch-action:none;cursor:pointer}
+button:active{background:#d69af5}
 </style>
 <script>
-const c=document.getElementById('game'),g=c.getContext('2d');let x,y,tx,ty,items,n,t=0,magic=0,sparks=[],audio=null,music=false,timer=null,step=0;
-function sound(){try{if(!audio)audio=new (window.AudioContext||window.webkitAudioContext)();if(audio.state==='suspended')audio.resume()}catch(e){}}
-function note(f,delay=0,d=.15,v=.045){if(!audio)return;let a=audio.currentTime+delay,o=audio.createOscillator(),gain=audio.createGain();o.type='sine';o.frequency.value=f;gain.gain.setValueAtTime(.001,a);gain.gain.exponentialRampToValueAtTime(v,a+.02);gain.gain.exponentialRampToValueAtTime(.001,a+d);o.connect(gain);gain.connect(audio.destination);o.start(a);o.stop(a+d+.02)}
-const melody=[523,659,784,659,587,698,880,698,659,784,1047,784,587,659,523,0];
-document.getElementById('music').onclick=()=>{sound();music=!music;document.getElementById('music').textContent=music?'🔊 Musica accesa':'🎵 Accendi la musica';if(music){step=0;timer=setInterval(()=>{let f=melody[step++%melody.length];if(f)note(f,0,.32,.022)},360)}else clearInterval(timer)};
-function reset(){x=tx=300;y=ty=240;n=0;magic=0;sparks=[];items=Array.from({length:15},(_,i)=>({x:45+i%5*125,y:65+Math.floor(i/5)*100,k:i%3}));document.getElementById('score').textContent='🍬 0 / 15';document.getElementById('msg').textContent='Raccogli tutte le caramelle!';document.getElementById('reset').style.display='none'}
-function circle(x,y,r,col){g.fillStyle=col;g.beginPath();g.arc(x,y,r,0,Math.PI*2);g.fill()}
-function emoji(s,x,y,size){g.font=size+'px sans-serif';g.textAlign='center';g.fillText(s,x,y)}
-function collect(a){items=items.filter(v=>v!==a);n++;note(880,0,.12);note(1320,.09,.2);for(let i=0;i<8;i++)sparks.push({x:a.x,y:a.y,vx:Math.cos(i*.785)*2,vy:Math.sin(i*.785)*2,l:25});document.getElementById('score').textContent='🍬 '+n+' / 15';if(n===15){[523,659,784,1047].forEach((f,i)=>note(f,i*.16,.4));document.getElementById('msg').textContent='🎉 Bravissima! Hai vinto!';document.getElementById('reset').style.display='block'}}
-function draw(){t++;g.fillStyle='#ffe0f4';g.fillRect(0,0,600,340);for(let i=0;i<8;i++){circle(i*90,10,60,i%2?'#e4bafa':'#bdebdc');circle(i*90+30,340,45,i%2?'#f5b5da':'#c6c4ff');emoji('🍭',i*85+15,38,38)}g.strokeStyle='#fff4fb';g.lineWidth=45;g.lineCap='round';g.beginPath();g.moveTo(0,170);g.bezierCurveTo(180,30,380,310,600,150);g.stroke();
+const c=document.getElementById('world'),g=c.getContext('2d');
+let x=300,y=240,tx=x,ty=y,items=[],n=0,magic=0,t=0;
+function reset(){x=tx=300;y=ty=240;n=0;items=Array.from({length:15},(_,i)=>({x:45+(i%5)*125,y:65+Math.floor(i/5)*100,k:i%3}));document.getElementById('score').textContent='🍬 0 / 15';document.getElementById('message').textContent='Raccogli tutte le caramelle!';document.getElementById('again').style.display='none'}
+function circle(a,b,r,color){g.fillStyle=color;g.beginPath();g.arc(a,b,r,0,Math.PI*2);g.fill()}
+function emoji(s,a,b,size){g.font=size+'px sans-serif';g.textAlign='center';g.fillText(s,a,b)}
+function collect(a){items=items.filter(v=>v!==a);n++;document.getElementById('score').textContent='🍬 '+n+' / 15';if(n===15){document.getElementById('message').textContent='🎉 Bravissima! Hai vinto!';document.getElementById('again').style.display='block'}}
+function draw(){t++;g.fillStyle='#ffe0f4';g.fillRect(0,0,600,340);
+for(let i=0;i<8;i++){circle(i*90,10,60,i%2?'#e4bafa':'#bdebdc');circle(i*90+30,340,45,i%2?'#f5b5da':'#c6c4ff');emoji('🍭',i*85+15,38,38)}
+g.strokeStyle='#fff4fb';g.lineWidth=45;g.lineCap='round';g.beginPath();g.moveTo(0,170);g.bezierCurveTo(180,30,380,310,600,150);g.stroke();
 for(const a of items)emoji(['🍬','🍭','🍫'][a.k],a.x,a.y+Math.sin(t*.05+a.x)*4,32);
-x+=(tx-x)*.15;y+=(ty-y)*.15;for(const a of [...items])if(Math.hypot(a.x-x,a.y-y)<28)collect(a);
-g.save();g.translate(x,y);g.fillStyle='#242032';g.beginPath();g.ellipse(0,-29,23,29,0,0,7);g.fill();g.fillStyle='#ed72b8';g.beginPath();g.moveTo(-11,-15);g.quadraticCurveTo(-15,0,-29,20);g.quadraticCurveTo(0,33,29,20);g.quadraticCurveTo(15,0,11,-15);g.fill();g.fillStyle='#ffb6e4';g.beginPath();g.moveTo(0,-10);g.lineTo(-15,21);g.quadraticCurveTo(0,27,15,21);g.fill();g.strokeStyle='#ffd2b5';g.lineWidth=7;g.beginPath();g.moveTo(-10,-12);g.lineTo(-22,5);g.moveTo(10,-12);g.lineTo(25,-3);g.stroke();circle(0,-32,17,'#ffdbbd');g.fillStyle='#242032';g.beginPath();g.arc(0,-37,18,Math.PI,2*Math.PI);g.lineTo(17,-32);g.lineTo(3,-44);g.lineTo(-17,-31);g.fill();circle(-6,-32,3.5,'#3499ee');circle(6,-32,3.5,'#3499ee');circle(-5,-33,1,'white');circle(7,-33,1,'white');g.strokeStyle='#c05a82';g.lineWidth=2;g.beginPath();g.arc(0,-25,4,0,Math.PI);g.stroke();emoji('👑',0,-48,23);emoji('🪄',31,-5,25);g.restore();
+x+=(tx-x)*.15;y+=(ty-y)*.15;
+for(const a of [...items])if(Math.hypot(a.x-x,a.y-y)<28)collect(a);
+g.save();g.translate(x,y);
+g.fillStyle='#242032';g.beginPath();g.ellipse(0,-29,23,29,0,0,7);g.fill();
+g.fillStyle='#ed72b8';g.beginPath();g.moveTo(-11,-15);g.quadraticCurveTo(-15,0,-29,20);g.quadraticCurveTo(0,33,29,20);g.quadraticCurveTo(15,0,11,-15);g.fill();
+g.fillStyle='#ffb6e4';g.beginPath();g.moveTo(0,-10);g.lineTo(-15,21);g.quadraticCurveTo(0,27,15,21);g.fill();
+g.strokeStyle='#ffd2b5';g.lineWidth=7;g.beginPath();g.moveTo(-10,-12);g.lineTo(-22,5);g.moveTo(10,-12);g.lineTo(25,-3);g.stroke();
+circle(0,-32,17,'#ffdbbd');
+g.fillStyle='#242032';g.beginPath();g.arc(0,-37,18,Math.PI,2*Math.PI);g.lineTo(17,-32);g.lineTo(3,-44);g.lineTo(-17,-31);g.fill();
+circle(-6,-32,3.5,'#3499ee');circle(6,-32,3.5,'#3499ee');circle(-5,-33,1,'white');circle(7,-33,1,'white');
+g.strokeStyle='#c05a82';g.lineWidth=2;g.beginPath();g.arc(0,-25,4,0,Math.PI);g.stroke();emoji('👑',0,-48,23);emoji('🪄',31,-5,25);
+g.restore();
 if(magic>0){magic--;for(let i=0;i<10;i++)emoji('✨',x+Math.cos(i*.628+t*.03)*(65+magic),y+Math.sin(i*.628+t*.03)*(65+magic),23)}
-for(const p of sparks){p.x+=p.vx;p.y+=p.vy;p.l--;emoji('✨',p.x,p.y,16)}sparks=sparks.filter(p=>p.l>0);requestAnimationFrame(draw)}
-function move(dx,dy){sound();tx=Math.max(28,Math.min(572,tx+dx*55));ty=Math.max(55,Math.min(310,ty+dy*55))}
-document.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>move(...b.dataset.d.split(',').map(Number)));
-c.addEventListener('pointerdown',e=>{sound();let r=c.getBoundingClientRect();tx=Math.max(28,Math.min(572,(e.clientX-r.left)*600/r.width));ty=Math.max(55,Math.min(310,(e.clientY-r.top)*340/r.height))});
-document.getElementById('magic').onclick=()=>{sound();magic=40;[659,880,1175,1568].forEach((f,i)=>note(f,i*.08,.25));for(const a of [...items])if(Math.hypot(a.x-x,a.y-y)<130)collect(a)};
-document.getElementById('reset').onclick=reset;reset();draw();
-</script></body></html>
+requestAnimationFrame(draw)}
+function move(dx,dy){tx=Math.max(28,Math.min(572,tx+dx*55));ty=Math.max(55,Math.min(310,ty+dy*55))}
+document.querySelectorAll('[data-d]').forEach(b=>{b.onclick=()=>move(...b.dataset.d.split(',').map(Number))});
+c.addEventListener('pointerdown',e=>{let r=c.getBoundingClientRect();tx=Math.max(28,Math.min(572,(e.clientX-r.left)*600/r.width));ty=Math.max(55,Math.min(310,(e.clientY-r.top)*340/r.height))});
+document.getElementById('spell').onclick=()=>{magic=40;for(const a of [...items])if(Math.hypot(a.x-x,a.y-y)<130)collect(a)};
+document.getElementById('again').onclick=reset;reset();draw();
+</script>
+</body></html>
