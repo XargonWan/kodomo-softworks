@@ -11,9 +11,9 @@
 </style>
 </head>
 <body>
-<header><div class="logo">🌈 ⭐ 🎮</div><h1>Kodomo Softworks</h1><p>Un mondo di giochi inventati dai bambini!</p><button id="music" type="button" aria-pressed="false">♫ Avvia musica</button></header>
-<main><h2>✨ Scegli un gioco</h2><section id="games" class="grid" aria-live="polite"><p>Sto preparando i giochi…</p></section></main>
-<footer>Creati con fantasia e amore. 💜<div class="source"><a href="https://github.com/XargonWan/kodomo-softworks" target="_blank" rel="noopener noreferrer">Codice sorgente su GitHub</a></div></footer>
+<header><label for="language" id="language-label">Lingua</label> <select id="language" style="font:inherit;padding:8px 12px;border-radius:20px;border:1px solid #9c67c9"><option value="it">🇮🇹 Italiano</option><option value="en">🇬🇧 English</option><option value="ja">🇯🇵 日本語</option></select><div class="logo">🌈 ⭐ 🎮</div><h1>Kodomo Softworks</h1><p id="tagline">Un mondo di giochi inventati dai bambini!</p><button id="music" type="button" aria-pressed="false">♫ Avvia musica</button></header>
+<main><h2 id="choose">✨ Scegli un gioco</h2><section id="games" class="grid" aria-live="polite"><p>Sto preparando i giochi…</p></section></main>
+<footer><span id="credit">Creati con fantasia e amore. 💜</span><div class="source"><a href="https://github.com/XargonWan/kodomo-softworks" target="_blank" rel="noopener noreferrer" id="source-link">Codice sorgente su GitHub</a></div></footer>
 <script>
 (() => {
  const button = document.getElementById('music');
@@ -41,7 +41,7 @@
    playing=false; clearInterval(timer);
    if(bus){bus.disconnect();bus=null;}
    if(audio) audio.suspend().catch(()=>{});
-   button.textContent='♫ Avvia musica';button.setAttribute('aria-pressed','false');
+   button.textContent=window.kodomoText?.start||'♫ Avvia musica';button.setAttribute('aria-pressed','false');
  }
  let starting=false, auto=true;
  try { auto=localStorage.getItem('kodomo-music')!=='paused'; } catch {}
@@ -55,8 +55,8 @@
      if(playing)return;
      bus=audio.createGain();bus.gain.value=.65;bus.connect(audio.destination);
      next=audio.currentTime+.05;playing=true;schedule();timer=setInterval(schedule,50);
-     button.textContent='⏸ Pausa musica';button.setAttribute('aria-pressed','true');
-   }catch(e){stop();button.textContent='♫ Riprova musica';}
+     button.textContent=window.kodomoText?.pause||'⏸ Pausa musica';button.setAttribute('aria-pressed','true');
+   }catch(e){stop();button.textContent=window.kodomoText?.retry||'♫ Riprova musica';}
    finally{starting=false;}
  }
  function unlock(event){
