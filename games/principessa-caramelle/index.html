@@ -8,4 +8,34 @@ function el(tag,attrs,parent){let e=document.createElementNS('http://www.w3.org/
 for(let i=0;i<25;i++)el('rect',{x:5+i%5*70,y:105+Math.floor(i/5)*51,width:60,height:46,rx:12,fill:i%2===0?'#fff0d5':'#ffdaed'},$('tiles'));
 function render(){$('sweets').replaceChildren();for(const s of sweets)if(!p.got.includes(s[0]+','+s[1]))el('text',{x:35+s[0]*70,y:140+s[1]*51,'font-size':32,'text-anchor':'middle'},$('sweets')).textContent=s[2];$('princess').setAttribute('transform','translate('+(35+p.x*70)+' '+(127+p.y*51)+')');$('score').textContent='🍬 '+p.n;$('msg').textContent=p.round>0?'🏆 Bravissima! Sono tornati i dolcetti!':p.n>0?'😋 Mmm! Che buono!':'🍭 Andiamo a cercare le caramelle!'}
 document.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>move(...b.dataset.d.split(',').map(Number)));$('reset').onclick=()=>{p={x:2,y:2,n:0,got:[],round:0};render()};document.addEventListener('keydown',e=>{const d={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];if(d){e.preventDefault();move(...d)}});render();
+</script><p style="font:14px system-ui;text-align:center;padding:8px;color:inherit">⌨️ Frecce / WASD: movimento • R: ricomincia • Tab: seleziona pulsanti</p><style>button:focus-visible,a:focus-visible{outline:3px solid #7352b5;outline-offset:3px}</style><script id="keyboard-support">
+(()=>{
+const cfg={"grid":"data-d","reset":"#reset"};
+const aliases={w:'ArrowUp',a:'ArrowLeft',s:'ArrowDown',d:'ArrowRight'};
+const dirs={ArrowUp:'0,-1',ArrowDown:'0,1',ArrowLeft:'-1,0',ArrowRight:'1,0'};
+let gx=160,gy=250;
+function click(sel){const b=sel&&document.querySelector(sel);if(!b||b.disabled)return false;b.click();return true}
+document.addEventListener('keydown',e=>{
+ if(e.defaultPrevented||e.ctrlKey||e.altKey||e.metaKey||e.isComposing||e.target.closest('input,textarea,select,[contenteditable=true]'))return;
+ const k=aliases[e.key.toLowerCase()]||e.key;
+ if((k===' '||k==='Enter')&&e.target.closest('button,a'))return;
+ let handled=false;
+ if(dirs[k]){
+  if(cfg.garden){
+   const c=document.getElementById('scene'),r=c.getBoundingClientRect(),[dx,dy]=dirs[k].split(',').map(Number);
+   gx=Math.max(25,Math.min(615,gx+dx*35));gy=Math.max(35,Math.min(360,gy+dy*35));
+   c.dispatchEvent(new PointerEvent('pointerdown',{clientX:r.left+gx*r.width/640,clientY:r.top+gy*r.height/370,bubbles:true,cancelable:true}));handled=true;
+  }else if(cfg.grid)handled=click('['+cfg.grid+'="'+dirs[k]+'"]');
+  else if(cfg.dirs)handled=click(cfg.dirs[k]);
+ }else if(!e.repeat){
+  if(k===' '||k==='Enter')handled=click(cfg.action);
+  else if(k.toLowerCase()==='r'){handled=click(cfg.reset);gx=160;gy=250}
+  else if(k.toLowerCase()==='m')handled=click(cfg.music);
+  else if(cfg.garden&&k.toLowerCase()==='g')handled=click('#kitty');
+  else if(cfg.garden&&k.toLowerCase()==='b')handled=click('#rain');
+  else if(cfg.garden&&/^[1-6]$/.test(k)){const b=document.querySelectorAll('#paint button')[Number(k)-1];if(b){b.click();handled=true}}
+ }
+ if(handled)e.preventDefault();
+});
+})();
 </script></body></html>
