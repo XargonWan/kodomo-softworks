@@ -38,4 +38,4 @@ document.addEventListener('keydown',e=>{
  if(handled)e.preventDefault();
 });
 })();
-</script></body></html>
+</script><script>(()=>{const keyboardShortcuts={r:'#reset'};document.addEventListener('keydown',e=>{if(e.altKey||e.ctrlKey||e.metaKey||((e.key===' '||e.key==='Enter')&&e.target.closest('button,a')))return;const s=keyboardShortcuts[e.key.length===1?e.key.toLowerCase():e.key];if(s){e.preventDefault();document.querySelector(s)?.click()}});const p=document.createElement('p');p.textContent="⌨️ Frecce: muoviti · R: ricomincia · Tab: scegli un pulsante · Invio: attiva";p.style.cssText='font:14px system-ui;text-align:center;padding:8px';(document.querySelector('main')||document.body).append(p)})();</script></body></html>
