@@ -97,4 +97,34 @@ get('royalright').onclick=()=>dance(1);
 get('royalreset').onclick=()=>{score=0;x=0;couple.setAttribute('transform','translate(0 0)');couple.classList.remove('twirl','bow');get('royalsparkles').replaceChildren();get('royalscore').textContent='⭐ 0/10';get('royalmessage').textContent='Pronta a ballare? 🎵';get('royalreset').style.display='none';};
 })();
 </script>
-</div></main></body></html>
+</div></main><p style="font:14px system-ui;text-align:center;padding:8px;color:inherit">⌨️ Frecce / WASD: movimento • Spazio / Invio: azione • M: musica (se disponibile) • R: ricomincia • Tab: seleziona pulsanti</p><style>button:focus-visible,a:focus-visible{outline:3px solid #7352b5;outline-offset:3px}</style><script id="keyboard-support">
+(()=>{
+const cfg={"dirs":{"ArrowLeft":"#royalleft, #left","ArrowRight":"#royalright, #right","ArrowUp":"#royalspin, #twirl","ArrowDown":"#royalspin, #twirl"},"action":"#royalspin, #twirl","reset":"#royalreset, #restart","music":"#music"};
+const aliases={w:'ArrowUp',a:'ArrowLeft',s:'ArrowDown',d:'ArrowRight'};
+const dirs={ArrowUp:'0,-1',ArrowDown:'0,1',ArrowLeft:'-1,0',ArrowRight:'1,0'};
+let gx=160,gy=250;
+function click(sel){const b=sel&&document.querySelector(sel);if(!b||b.disabled)return false;b.click();return true}
+document.addEventListener('keydown',e=>{
+ if(e.defaultPrevented||e.ctrlKey||e.altKey||e.metaKey||e.isComposing||e.target.closest('input,textarea,select,[contenteditable=true]'))return;
+ const k=aliases[e.key.toLowerCase()]||e.key;
+ if((k===' '||k==='Enter')&&e.target.closest('button,a'))return;
+ let handled=false;
+ if(dirs[k]){
+  if(cfg.garden){
+   const c=document.getElementById('scene'),r=c.getBoundingClientRect(),[dx,dy]=dirs[k].split(',').map(Number);
+   gx=Math.max(25,Math.min(615,gx+dx*35));gy=Math.max(35,Math.min(360,gy+dy*35));
+   c.dispatchEvent(new PointerEvent('pointerdown',{clientX:r.left+gx*r.width/640,clientY:r.top+gy*r.height/370,bubbles:true,cancelable:true}));handled=true;
+  }else if(cfg.grid)handled=click('['+cfg.grid+'="'+dirs[k]+'"]');
+  else if(cfg.dirs)handled=click(cfg.dirs[k]);
+ }else if(!e.repeat){
+  if(k===' '||k==='Enter')handled=click(cfg.action);
+  else if(k.toLowerCase()==='r'){handled=click(cfg.reset);gx=160;gy=250}
+  else if(k.toLowerCase()==='m')handled=click(cfg.music);
+  else if(cfg.garden&&k.toLowerCase()==='g')handled=click('#kitty');
+  else if(cfg.garden&&k.toLowerCase()==='b')handled=click('#rain');
+  else if(cfg.garden&&/^[1-6]$/.test(k)){const b=document.querySelectorAll('#paint button')[Number(k)-1];if(b){b.click();handled=true}}
+ }
+ if(handled)e.preventDefault();
+});
+})();
+</script></body></html>
