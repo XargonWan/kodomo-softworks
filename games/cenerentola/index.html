@@ -1,42 +1,57 @@
 <!doctype html>
-<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#c9abef"><title>Cenerentola e il ballo magico</title>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Il ballo magico della principessa</title></head><body style="margin:0;background:#f9edff"><main style="max-width:670px;margin:auto"><a href="../../">🏠 Tutti i giochi</a>
+<div id="royal-game">
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:system-ui;background:#faf0ff;color:#613981;text-align:center}main{max-width:670px;margin:auto;padding:12px}.back{display:inline-block;margin:8px;color:#6b3b99;font-weight:bold}h1{font-size:clamp(1.5rem,5vw,2.1rem);margin:10px}svg{display:block;width:100%;border-radius:24px;border:5px solid white;box-shadow:0 8px 20px #9b72bd45}button{border:0;border-radius:18px;background:#8252be;color:white;padding:15px 10px;font-size:17px;font-weight:700;cursor:pointer;touch-action:manipulation}button:focus-visible{outline:3px solid #efae39}.top,.moves{display:flex;gap:8px;align-items:center;justify-content:space-between}.moves button{flex:1}.score{font-size:1.25rem;font-weight:800}.message{font-weight:bold;font-size:1.4rem;min-height:62px;padding:16px 0}.spin{animation:spin .85s ease;transform-box:fill-box;transform-origin:center}.bounce{animation:bounce .6s ease}@keyframes spin{50%{transform:scaleX(-1) translateY(-10px)}}@keyframes bounce{50%{transform:translateY(-13px)}}@media(max-width:450px){button{font-size:15px;padding:12px 5px}}
-</style></head>
-<body><main><a class="back" href="../../">🏠 Tutti i giochi</a><h1>👑 Cenerentola e il ballo magico</h1><div class="top"><div class="score" id="score">⭐ 0/10</div><button id="music" aria-pressed="false">🎵 Musica: OFF</button></div>
-<svg viewBox="0 0 360 310" role="img" aria-label="Cenerentola con vestito azzurro e capelli biondi balla con il principe nel castello">
-<defs><linearGradient id="wall" x2="0" y2="1"><stop stop-color="#b39bdc"/><stop offset="1" stop-color="#fbe1ed"/></linearGradient><linearGradient id="dress"><stop stop-color="#70b8f5"/><stop offset=".5" stop-color="#dbf9ff"/><stop offset="1" stop-color="#73b9f4"/></linearGradient></defs>
-<rect width="360" height="310" fill="url(#wall)"/>
-<g fill="#4a477d" stroke="#f0ce84" stroke-width="5"><path d="M22 215V83a40 40 0 0 1 80 0v132Z"/><path d="M140 215V83a40 40 0 0 1 80 0v132Z"/><path d="M258 215V83a40 40 0 0 1 80 0v132Z"/></g>
-<g fill="#fff5bb"><circle cx="65" cy="73" r="13"/><circle cx="165" cy="77" r="3"/><circle cx="197" cy="108" r="2"/><circle cx="290" cy="65" r="3"/><circle cx="312" cy="115" r="2"/></g>
-<path d="M0 0H120Q85 38 15 92L0 140ZM360 0H240Q275 38 345 92L360 140Z" fill="#99509b"/>
-<path d="M0 215H360V310H0Z" fill="#f3dccb"/>
-<g stroke="#c8aa9e" opacity=".6"><path d="M0 250H360M0 283H360M180 215L20 310M180 215L100 310M180 215L260 310M180 215L340 310"/></g>
-<ellipse cx="180" cy="267" rx="120" ry="25" fill="#d9b2e8" stroke="#fce8a5" stroke-width="3"/>
-<g stroke="#e9bd64" stroke-width="3" fill="none"><path d="M180 0V24M150 25Q150 48 180 48Q210 48 210 25M165 17V40M195 17V40"/></g>
-<g fill="#fff5bb"><circle cx="150" cy="25" r="5"/><circle cx="165" cy="17" r="5"/><circle cx="195" cy="17" r="5"/><circle cx="210" cy="25" r="5"/></g>
-<g id="position"><g id="dancers">
+#royal-game{font-family:system-ui;background:#f9edff;border-radius:20px;overflow:hidden;color:#663a83;text-align:center;padding:10px}
+#royal-game svg{width:100%;display:block;border-radius:15px}
+#royal-game button{border:0;border-radius:18px;padding:14px 8px;background:#7650b5;color:white;font-size:17px;font-weight:bold;flex:1;cursor:pointer;touch-action:manipulation}
+#royal-game .controls{display:flex;gap:7px;margin-top:10px}
+#royal-game .twirl{animation:royalspin .8s ease-in-out;transform-box:fill-box;transform-origin:center}
+#royal-game .bow{animation:royalbow .8s ease;transform-box:fill-box;transform-origin:bottom}
+@keyframes royalspin{0%,100%{transform:scaleX(1)}50%{transform:scaleX(-1) translateY(-12px)}}
+@keyframes royalbow{0%,100%{transform:rotate(0)}50%{transform:rotate(12deg) translateY(5px)}}
+</style>
+<div style="display:flex;justify-content:space-between;padding:8px;font-weight:bold"><span>👑 Il ballo magico</span><span id="royalscore">⭐ 0/10</span></div>
+<svg viewBox="0 0 360 320" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="wall" x2="0" y2="1"><stop stop-color="#b39bdc"/><stop offset="1" stop-color="#fbe1ed"/></linearGradient>
+<linearGradient id="dress" x2="1" y2=".6"><stop stop-color="#aeeeff"/><stop offset=".5" stop-color="#5aaff0"/><stop offset="1" stop-color="#bdeaff"/></linearGradient>
+<linearGradient id="floor" x2="0" y2="1"><stop stop-color="#ead3bd"/><stop offset="1" stop-color="#fff3dc"/></linearGradient>
+</defs>
+<rect width="360" height="320" fill="url(#wall)"/>
+<path d="M25 218V80a42 42 0 0 1 84 0v138M138 218V80a42 42 0 0 1 84 0v138M251 218V80a42 42 0 0 1 84 0v138" fill="#424578" stroke="#e9c985" stroke-width="5"/>
+<g fill="#fff5bb"><circle cx="75" cy="72" r="13"/><circle cx="48" cy="108" r="2"/><circle cx="165" cy="90" r="2"/><circle cx="202" cy="61" r="3"/><circle cx="288" cy="101" r="3"/><circle cx="316" cy="66" r="2"/></g>
+<path d="M0 0H120Q85 38 15 92L0 140ZM360 0H240Q275 38 345 92L360 140Z" fill="#9b519b"/>
+<path d="M0 218H360V320H0Z" fill="url(#floor)"/>
+<g stroke="#c9aa9b" opacity=".55"><path d="M0 249H360M0 285H360M180 218L20 320M180 218L110 320M180 218L250 320M180 218L340 320"/></g>
+<ellipse cx="180" cy="275" rx="110" ry="25" fill="#e2b9e8" stroke="#f8e6ab" stroke-width="3"/>
+<g stroke="#e9bf68" stroke-width="3" fill="none"><path d="M180 0V26M150 29Q150 51 180 51Q210 51 210 29M165 20V43M195 20V43"/></g>
+<g fill="#fff6c1"><circle cx="150" cy="28" r="5"/><circle cx="165" cy="19" r="5"/><circle cx="195" cy="19" r="5"/><circle cx="210" cy="28" r="5"/></g>
+<g id="couple">
 <g transform="translate(113 111)">
+<ellipse cx="0" cy="157" rx="42" ry="7" fill="#99769f" opacity=".25"/>
 <path d="M-23 23Q-32-14 0-17Q33-13 25 40L14 56H-20Z" fill="#eab83d"/>
-<circle cy="9" r="22" fill="#ffdbbd"/>
+<circle cx="0" cy="9" r="22" fill="#ffdbbd"/>
 <path d="M-22 4Q-27-23 0-18Q23-21 24 6Q5 0-3-10Q-8 1-22 4" fill="#f3cb4d"/>
 <path d="M-15-16L-13-30L-4-22L2-34L9-22L17-29L17-15Z" fill="#ffdf77" stroke="#d7a24e"/>
 <circle cx="2" cy="-24" r="3" fill="#70c5ff"/>
 <g fill="#4674a3"><ellipse cx="-8" cy="10" rx="2.5" ry="3.5"/><ellipse cx="8" cy="10" rx="2.5" ry="3.5"/></g>
 <path d="M-5 20Q0 25 6 19" fill="none" stroke="#c66b78" stroke-width="2"/>
-<path d="M-15 40L-30 48L-25 62M16 40L31 48L56 61" stroke="#ffdbbd" stroke-width="9" stroke-linecap="round" fill="none"/>
-<circle cx="-24" cy="43" r="10" fill="#a8e7ff"/><circle cx="24" cy="43" r="10" fill="#a8e7ff"/>
-<path d="M-17 36L0 44L17 36L12 72Q43 102 53 148Q0 166-53 148Q-43 102-12 72Z" fill="url(#dress)" stroke="#76b7e5"/>
-<path d="M-12 72Q-20 110-24 154M12 72Q20 110 24 154M0 75V157" stroke="#e1f7ff" stroke-width="2" fill="none"/>
+<path d="M-15 40Q-31 34-32 48L-25 57M16 40Q31 34 32 48L56 61" stroke="#ffdbbd" stroke-width="9" stroke-linecap="round" fill="none"/>
+<path d="M-18 37Q-26 31-31 43Q-33 53-20 53M18 37Q26 31 31 43Q33 53 20 53" fill="#a8e7ff"/>
+<path d="M-17 36L0 44L17 36L12 72Q43 102 53 148Q0 166-53 148Q-43 102-12 72Z" fill="url(#dress)" stroke="#76b7e5" stroke-width="1.5"/>
+<path d="M-12 72Q-20 110-24 154M12 72Q20 110 24 154M0 75V157" stroke="#e1f7ff" stroke-width="2" fill="none" opacity=".8"/>
 <path d="M-15 70Q0 78 15 70" stroke="#e6faff" stroke-width="5" fill="none"/>
 <g fill="white"><path d="M-28 116l3-7 3 7-3 7Z"/><path d="M26 137l3-7 3 7-3 7Z"/><circle cx="6" cy="102" r="2"/><circle cx="-9" cy="143" r="2"/></g>
 </g>
 <g transform="translate(239 113)">
+<ellipse cx="0" cy="155" rx="34" ry="6" fill="#99769f" opacity=".25"/>
 <path d="M-17 94L-19 145H-5L0 105L8 145H22L17 94" fill="#3c507c"/>
 <path d="M-20 145H-5V154H-28Q-30 149-20 145M8 145H22L30 154H8Z" fill="#303348"/>
-<path d="M-19 34L-28 47L-15 99H19L27 47L15 34Z" fill="#fff8e9" stroke="#d9b26a" stroke-width="2"/>
+<path d="M-19 34L-28 47L-15 99H19L27 47L15 34Z" fill="#f7f4e7" stroke="#d9b26a" stroke-width="2"/>
 <path d="M-17 38L17 83L20 67L-5 35Z" fill="#669dd9"/>
-<path d="M-24 45L-42 61L-70 59M24 45L34 73L23 84" stroke="#fff8e9" stroke-width="12" stroke-linecap="round" fill="none"/>
+<path d="M-24 45L-42 61L-70 59" stroke="#f7f4e7" stroke-width="12" stroke-linecap="round" fill="none"/>
+<path d="M24 45L34 73L23 84" stroke="#f7f4e7" stroke-width="12" stroke-linecap="round" fill="none"/>
 <circle cx="-70" cy="59" r="6" fill="#ffdbbd"/><circle cx="23" cy="84" r="6" fill="#ffdbbd"/>
 <path d="M-31 44H-18M18 44H31" stroke="#e0b75e" stroke-width="6"/>
 <circle cy="8" r="22" fill="#ffdbbd"/>
@@ -45,10 +60,41 @@
 <g fill="#594e63"><ellipse cx="-8" cy="10" rx="2.5" ry="3.5"/><ellipse cx="8" cy="10" rx="2.5" ry="3.5"/></g>
 <path d="M-5 20Q0 25 6 19" fill="none" stroke="#b86c69" stroke-width="2"/>
 <g fill="#d5aa51"><circle cx="2" cy="49" r="2"/><circle cx="2" cy="64" r="2"/><circle cx="2" cy="80" r="2"/></g>
-</g></g></g>
-<g id="sparkles"></g>
+</g>
+</g>
+<g id="royalsparkles"></g>
 </svg>
-<div class="message" id="message" aria-live="polite">Balla con il principe! 🩵</div>
-<div class="moves"><button id="left">⬅️ Sinistra</button><button id="twirl">✨ Gira!</button><button id="right">Destra ➡️</button></div>
-<button id="restart" style="display:none;width:100%;margin-top:12px">🔄 Balla ancora!</button>
-</main><script src="game.js"></script></body></html>
+<div id="royalmessage" style="padding:12px 0;font-weight:bold;font-size:19px;min-height:26px" aria-live="polite">Pronta a ballare? 🎵</div>
+<div class="controls"><button id="royalleft">⬅️<br>Sinistra</button><button id="royalspin" style="background:#b44991">✨<br>Gira!</button><button id="royalright">➡️<br>Destra</button></div>
+<button id="royalreset" style="display:none;width:100%;margin-top:9px;background:#438aaf">🔄 Balla ancora!</button>
+<script>
+(()=>{
+const get=id=>document.getElementById(id);
+let score=0,x=0;
+const couple=get('couple');
+const messages=['Che bel passo!','Bravissima!','Una giravolta magica!','Il principe sorride!','Che vestito scintillante!'];
+function dance(dir){
+if(score>=10)return;
+score++;
+x=Math.max(-28,Math.min(28,x+dir*12));
+couple.setAttribute('transform',`translate(${x} 0)`);
+couple.classList.remove('twirl','bow');
+void couple.getBoundingClientRect();
+couple.classList.add(dir===0?'twirl':'bow');
+get('royalscore').textContent='⭐ '+score+'/10';
+get('royalmessage').textContent=score===10?'🏆 Sei la regina del ballo!':messages[(score-1)%messages.length];
+const stars=get('royalsparkles');
+const s=document.createElementNS('http://www.w3.org/2000/svg','text');
+s.setAttribute('x',String(25+((score*73)%290)));
+s.setAttribute('y',String(65+((score*31)%210)));
+s.setAttribute('font-size','23');
+s.textContent='✨';stars.appendChild(s);
+if(score===10)get('royalreset').style.display='block';
+}
+get('royalleft').onclick=()=>dance(-1);
+get('royalspin').onclick=()=>dance(0);
+get('royalright').onclick=()=>dance(1);
+get('royalreset').onclick=()=>{score=0;x=0;couple.setAttribute('transform','translate(0 0)');couple.classList.remove('twirl','bow');get('royalsparkles').replaceChildren();get('royalscore').textContent='⭐ 0/10';get('royalmessage').textContent='Pronta a ballare? 🎵';get('royalreset').style.display='none';};
+})();
+</script>
+</div></main></body></html>
