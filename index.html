@@ -6,9 +6,57 @@
 <title>Kodomo Softworks | Giochiamo!</title>
 <link rel="stylesheet" href="style.css">
 <script src="site.js" defer></script>
+<style>
+#music{font:inherit;font-weight:bold;color:#44365f;background:#fff;border:2px solid #9c67c9;border-radius:24px;padding:12px 22px;cursor:pointer}#music:focus-visible,footer a:focus-visible{outline:3px solid #7040a0;outline-offset:4px}footer a{color:inherit;font-weight:bold}footer .source{margin-top:12px}
+</style>
 </head>
 <body>
-<header><div class="logo">🌈 ⭐ 🎮</div><h1>Kodomo Softworks</h1><p>Un mondo di giochi inventati dai bambini!</p></header>
+<header><div class="logo">🌈 ⭐ 🎮</div><h1>Kodomo Softworks</h1><p>Un mondo di giochi inventati dai bambini!</p><button id="music" type="button" aria-pressed="false">♫ Avvia musica</button></header>
 <main><h2>✨ Scegli un gioco</h2><section id="games" class="grid" aria-live="polite"><p>Sto preparando i giochi…</p></section></main>
-<footer>Creati con fantasia e amore. 💜</footer>
+<footer>Creati con fantasia e amore. 💜<div class="source"><a href="https://github.com/XargonWan/kodomo-softworks" target="_blank" rel="noopener noreferrer">Codice sorgente su GitHub</a></div></footer>
+<script>
+(() => {
+ const button = document.getElementById('music');
+ let audio, timer, bus, playing = false, next = 0, step = 0;
+ // Original gentle music-box melody in 3/4, with arpeggiated accompaniment.
+ const chords = [[60,64,67],[57,60,64],[53,57,60],[55,59,62],[64,67,71],[57,60,64],[53,57,60],[55,59,62],[60,64,67],[60,64,67]];
+ const melody = [72,76,79,76,74,72,69,72,76,72,71,69,65,69,72,77,76,72,74,71,67,71,74,79,76,79,83,79,76,74,72,76,81,76,72,69,77,76,72,69,72,77,74,71,67,71,74,71,72,76,79,84,79,76,72,0,0,0,0,0];
+ function note(m,t,length,volume) {
+   if (!m) return;
+   const o=audio.createOscillator(), g=audio.createGain();
+   o.type='sine'; o.frequency.value=440*Math.pow(2,(m-69)/12);
+   g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(volume,t+.015);
+   g.gain.exponentialRampToValueAtTime(.0001,t+length);
+   o.connect(g); g.connect(bus); o.start(t); o.stop(t+length+.02);
+ }
+ function schedule(){
+   while(next<audio.currentTime+.15){
+     const i=step%melody.length, c=chords[Math.floor(i/6)];
+     note(melody[i],next,.85,.065);
+     note(c[Math.floor((i%6)/2)]-12,next,1.1,.035);
+     next+=.36; step++;
+   }
+ }
+ function stop(){
+   playing=false; clearInterval(timer);
+   if(bus){bus.disconnect();bus=null;}
+   if(audio) audio.suspend().catch(()=>{});
+   button.textContent='♫ Avvia musica';button.setAttribute('aria-pressed','false');
+ }
+ button.addEventListener('click',async()=>{
+   if(playing){stop();return;}
+   button.disabled=true;
+   try{
+     const Context=window.AudioContext||window.webkitAudioContext;
+     if(!Context) throw Error('Audio unavailable');
+     audio ||= new Context(); await audio.resume();
+     bus=audio.createGain();bus.gain.value=.65;bus.connect(audio.destination);
+     next=audio.currentTime+.05;playing=true;schedule();timer=setInterval(schedule,50);
+     button.textContent='⏸ Pausa musica';button.setAttribute('aria-pressed','true');
+   }catch(e){stop();button.textContent='♫ Riprova musica';}
+   finally{button.disabled=false;}
+ });
+ window.addEventListener('pagehide',stop);
+})();
+</script>
 </body></html>
