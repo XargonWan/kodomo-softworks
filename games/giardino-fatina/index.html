@@ -1,1 +1,77 @@
-<!doctype html><html lang="it"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Il giardino della fatina</title><style>*{box-sizing:border-box}body{margin:0;background:#fff0fa;color:#633878;font: bold 18px system-ui;text-align:center}main{max-width:620px;margin:auto;padding:12px}a{color:inherit}h1{font-size:clamp(23px,5vw,32px)}svg{width:100%;background:#d9f4ff;border:4px solid white;border-radius:22px;display:block}button{border:0;border-radius:16px;background:#8550b7;color:white;padding:13px;font:bold 20px system-ui;cursor:pointer;touch-action:manipulation;margin:4px}#controls{display:flex;flex-wrap:wrap;justify-content:center}#message{min-height:32px;margin:12px}button:focus-visible{outline:3px solid orange}</style><main><a href="../../">🏠 Tutti i giochi</a><h1>🧚 Il giardino della fatina</h1><p id="score"></p><svg id="scene" viewBox="0 0 360 300" aria-label="Mondo magico"></svg><div id="message" aria-live="polite"></div><div id="controls"></div><button id="music">🎵 Musica</button><button id="reset">🔄 Ricomincia</button></main><script>const mode="garden";const $=id=>document.getElementById(id);let x,y,items,count,gifts,candies,color,ctx,timer,beat=0;const palette=['#ff79b7','#8d7af5','#ffcf45','#56c9ed','#ef7665'];function tone(n,d=.22,v=.05){try{ctx??=new AudioContext();ctx.resume();let o=ctx.createOscillator(),g=ctx.createGain(),t=ctx.currentTime;o.frequency.value=440*2**((n-69)/12);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(ctx.destination);o.start();o.stop(t+d)}catch{}}$('music').onclick=()=>{if(timer){clearInterval(timer);timer=null;$('music').textContent='🎵 Musica';}else{tone(72);timer=setInterval(()=>tone([72,76,79,76,74,77,81,77][beat++%8],.32,.025),420);$('music').textContent='🔇 Ferma';}};document.addEventListener('visibilitychange',()=>{if(document.hidden&&timer){clearInterval(timer);timer=null;$('music').textContent='🎵 Musica';}});function person(){return '<g transform="translate('+x+' '+y+')">'+(mode==='garden'?'<path d="M-8 -8Q-45 -48 -40 0Q-35 22 -8 12M8 -8Q45 -48 40 0Q35 22 8 12" fill="#e5c4ff" stroke="#ad82dc"/>':'')+'<circle cy="-27" r="20" fill="'+(mode==='candy'?'#27202b':'#eec447')+'"/><circle cy="-23" r="15" fill="#ffdbbd"/><path d="M-15 -28Q-18 -47 0 -43Q17 -43 16 -28L0 -36Z" fill="'+(mode==='candy'?'#27202b':'#eec447')+'"/><g fill="#3989c9"><circle cx="-5" cy="-23" r="2"/><circle cx="5" cy="-23" r="2"/></g><path d="M-4 -16Q0 -12 4 -16" stroke="#b65c70" fill="none"/><path d="M-9 -8L9 -8L26 32Q0 42 -26 32Z" fill="'+(mode==='santa'?'#fff':mode==='garden'?'#bd91ef':'#f68cc8')+'" stroke="#b78ac8"/><path d="M-9 -4L-23 10M9 -4L24 8" stroke="#ffdbbd" stroke-width="6" stroke-linecap="round"/><ellipse cx="-9" cy="37" rx="8" ry="4" fill="#f28dbf"/><ellipse cx="9" cy="37" rx="8" ry="4" fill="#f28dbf"/>'+(mode==='santa'?'<text x="29" y="34" font-size="37">🫏</text><text x="42" y="7" font-size="22">🧺</text>':'<path d="M24 8L34 -15" stroke="#d4a342" stroke-width="3"/><text x="23" y="-13" font-size="20">⭐</text>')+'</g>'}function render(){let bg=mode==='garden'?'#a7df9d':mode==='santa'?'#e4e6ff':'#ffd1ed';$('scene').innerHTML='<rect width="360" height="300" fill="'+bg+'"/><path d="M0 80Q90 10 180 80T360 80V0H0Z" fill="#c6eaff"/><circle cx="310" cy="35" r="22" fill="#fff3a1"/>'+ (mode==='candy'?'<text x="10" y="70" font-size="42">🍭</text><text x="280" y="95" font-size="40">🍬</text>':mode==='garden'?'<text x="285" y="270" font-size="42">🐱</text>':'<text x="10" y="70" font-size="40">🎄</text><text x="285" y="95" font-size="40">🏠</text>')+items.map((it,i)=>mode==='garden'?'<g data-i="'+i+'" transform="translate('+it.x+' '+it.y+')" style="cursor:pointer"><path d="M0 0V22" stroke="#428c55" stroke-width="4"/><g fill="'+it.color+'"><circle cx="-8" r="9"/><circle cx="8" r="9"/><circle cy="-8" r="9"/><circle cy="8" r="9"/></g><circle r="6" fill="#ffdc54"/></g>':it.done?'':'<text data-i="'+i+'" x="'+(it.x-13)+'" y="'+(it.y+9)+'" font-size="27" style="cursor:pointer">'+it.icon+'</text>').join('')+person();$('scene').querySelectorAll('[data-i]').forEach(el=>el.onclick=()=>collect(Number(el.dataset.i)));$('score').textContent=mode==='santa'?'🎁 '+gifts+'/4  🍬 '+candies+'/6':mode==='garden'?'🌸 '+count+'/10':'🍬 '+count+'/10';}function collect(i){let it=items[i];if(!it)return;if(mode==='garden'){if(!it.done)count++;it.done=true;it.color=color;}else{if(it.done)return;it.done=true;count++;if(it.icon==='🎁')gifts++;else candies++;}tone(88);$('message').textContent=count===10?'🌟 Bravissima! Hai completato il gioco!':'✨ Che magia!';render()}function move(dx,dy){x=Math.max(35,Math.min(295,x+dx));y=Math.max(65,Math.min(255,y+dy));if(mode!=='garden')items.forEach((it,i)=>{if(!it.done&&Math.hypot(it.x-x,it.y-y)<35)collect(i)});render()}function reset(){x=180;y=150;count=gifts=candies=0;color=palette[0];items=Array.from({length:10},(_,i)=>({x:48+(i%5)*65,y:95+Math.floor(i/5)*125,done:false,color:'#fff',icon:mode==='santa'&&i<4?'🎁':i%2?'🍭':'🍬'}));$('message').textContent=mode==='garden'?'Scegli un colore e tocca un fiore!':'Usa le frecce o tocca i dolcetti!';render()}function button(label,fn){let b=document.createElement('button');b.textContent=label;b.onclick=fn;$('controls').append(b)}button('⬅️',()=>move(-25,0));button('⬆️',()=>move(0,-25));button('⬇️',()=>move(0,25));button('➡️',()=>move(25,0));if(mode==='garden'){palette.forEach(c=>{button('🎨',()=>{color=c;$('message').textContent='Tocca un fiore!';});$('controls').lastChild.style.background=c;$('controls').lastChild.setAttribute('aria-label','Colore '+c)});button('🐱',()=>{$('message').textContent='Miao! 🩷';tone(76)})}else button('🪄 Magia',()=>{let i=items.findIndex(it=>!it.done);if(i>=0)collect(i)});document.addEventListener('keydown',e=>{const dirs={ArrowLeft:[-25,0],ArrowRight:[25,0],ArrowUp:[0,-25],ArrowDown:[0,25]};if(dirs[e.key]){e.preventDefault();move(...dirs[e.key])}});$('reset').onclick=reset;reset();</script></html>
+<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>La fatina e il giardino incantato 2.0</title><style>body{margin:0;padding:12px;background:white}main{max-width:640px;margin:auto}a{font-family:system-ui;color:#783b86}</style></head><body><main><a href="../../">🏠 Tutti i giochi</a>
+<div id="fairyGame" style="background:#fff0fa;border-radius:20px;padding:12px;text-align:center;font-family:system-ui;color:#783b86">
+<style>
+#fairyGame button{font-size:17px;border:0;border-radius:14px;padding:12px;cursor:pointer;touch-action:manipulation;color:#63336e;font-weight:bold}
+#fairyGame button:active{transform:scale(.94)}
+</style>
+<div id="points" style="font-size:21px;font-weight:bold;margin:5px">🌸 0 fiori magici</div>
+<canvas id="scene" width="640" height="370" style="display:block;width:100%;border-radius:15px;touch-action:none"></canvas>
+<div id="message" style="padding:8px;font-weight:bold">Tocca il giardino! ✨</div>
+<div id="paint" style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:8px"></div>
+<div style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap">
+<button id="spell" style="background:#e5c4ff">🪄 Magia</button>
+<button id="kitty" style="background:#ffe0a6">🐱 Gattino</button>
+<button id="rain" style="background:#c9eaff">🌈 Arcobaleno</button>
+<button id="audio" style="background:#e4e6f4">🔊 Suoni</button>
+<button id="restart" style="background:#c9efc3">🔄 Ricomincia</button>
+</div>
+</div>
+<script>
+(()=>{
+const root=document.getElementById('fairyGame');
+const $=id=>root.querySelector('#'+id);
+const c=$('scene'),g=c.getContext('2d');
+const colors=['#ff69ad','#b080ef','#53baf3','#ffce45','#ff7777','#ffffff'];
+let selected=0,flowers=[],count=0,fx=160,fy=215,cx=460,cy=305,rain=true,muted=false,heart=false,ctx=null,last=0;
+function sound(freq=523){
+if(muted||Date.now()-last<90)return;
+last=Date.now();
+try{
+const Audio=window.AudioContext||window.webkitAudioContext;
+if(!Audio)return;
+if(!ctx||ctx.state==='closed')ctx=new Audio();
+if(ctx.state!=='running')ctx.resume().catch(()=>{});
+[1,1.25,1.5].forEach((ratio,i)=>{
+const o=ctx.createOscillator(),v=ctx.createGain(),s=ctx.currentTime+i*.09;
+o.frequency.value=freq*ratio;o.connect(v);v.connect(ctx.destination);
+v.gain.setValueAtTime(.035,s);v.gain.exponentialRampToValueAtTime(.001,s+.18);
+o.start(s);o.stop(s+.2);o.onended=()=>{o.disconnect();v.disconnect()};
+});
+}catch(e){}
+}
+function ellipse(x,y,rx,ry,col){g.fillStyle=col;g.beginPath();g.ellipse(x,y,rx,ry,0,0,Math.PI*2);g.fill()}
+function rect(x,y,w,h,col){g.fillStyle=col;g.fillRect(x,y,w,h)}
+function roof(x,y,w){g.fillStyle='#a97ad8';g.beginPath();g.moveTo(x,y-48);g.lineTo(x-w/2,y);g.lineTo(x+w/2,y);g.closePath();g.fill()}
+function emoji(e,x,y,s){g.font=s+'px sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText(e,x,y)}
+function draw(){
+let sky=g.createLinearGradient(0,0,0,270);sky.addColorStop(0,'#a6dfff');sky.addColorStop(1,'#ffe1f2');rect(0,0,640,370,sky);
+ellipse(555,45,29,29,'#fff2a1');
+if(rain)colors.slice(0,5).forEach((col,i)=>{g.beginPath();g.strokeStyle=['#ffa0ac','#ffcc99','#fff1a0','#b1e6a3','#a9c5ff'][i];g.lineWidth=12;g.arc(320,230,200-i*12,Math.PI,Math.PI*2);g.stroke()});
+for(const x of [70,490]){ellipse(x,60,45,15,'white');ellipse(x-12,49,22,22,'white');ellipse(x+16,46,25,24,'white')}
+ellipse(120,260,230,90,'#b4e9b3');ellipse(520,260,220,90,'#a3dba3');rect(0,245,640,125,'#a9df9e');
+ellipse(320,365,45,135,'#f8e6cb');
+rect(240,130,160,115,'#f8b4db');
+for(const x of [215,375]){rect(x,105,50,140,'#ffc9e6');roof(x+25,105,66)}
+rect(295,85,50,160,'#f5b5de');roof(320,85,68);
+ellipse(320,216,22,29,'#9b6db8');rect(298,216,44,29,'#9b6db8');
+for(const x of [240,280,360,400])ellipse(x,157,9,15,'#a9dfff');
+for(const f of flowers){let {x,y,col}=f;g.strokeStyle='#4b9e63';g.lineWidth=3;g.beginPath();g.moveTo(x,y);g.lineTo(x,y-18);g.stroke();ellipse(x+6,y-7,7,3,'#65b66b');for(let k=0;k<5;k++){let a=k*Math.PI*2/5;ellipse(x+Math.cos(a)*8,y-20+Math.sin(a)*8,6,6,col)}ellipse(x,y-20,5,5,'#ffdf67')}
+emoji('🐱',cx,cy,40);emoji('🧚‍♀️',fx,fy,55);
+if(heart)emoji('💖',cx,cy-35,25);
+}
+function update(msg){$('points').textContent='🌸 '+count+' fiori magici';$('message').textContent=msg;draw()}
+function plant(x,y){flowers.push({x,y,col:colors[selected]});if(flowers.length>220)flowers.shift();count++}
+function reset(){flowers=[];count=0;fx=160;fy=215;cx=460;cy=305;rain=true;heart=false;selected=0;
+for(let i=0;i<36;i++)flowers.push({x:20+Math.random()*600,y:265+Math.random()*90,col:colors[i%6]});
+choose(0);update('Tocca il giardino! ✨')}
+function choose(i){selected=i;Array.from($('paint').children).forEach((b,j)=>b.style.outline=j===i?'3px solid #783b86':'none')}
+colors.forEach((col,i)=>{let b=document.createElement('button');b.style.cssText='background:'+col+';width:42px;height:42px;border-radius:50%;border:2px solid white;padding:0';b.setAttribute('aria-label',['Rosa','Viola','Azzurro','Giallo','Rosso','Bianco'][i]);b.onclick=()=>{choose(i);$('message').textContent='🎨 Colore magico!'};$('paint').appendChild(b)});
+c.addEventListener('pointerdown',e=>{e.preventDefault();let r=c.getBoundingClientRect();fx=Math.max(25,Math.min(615,(e.clientX-r.left)*640/r.width));let y=(e.clientY-r.top)*370/r.height;fy=Math.max(35,Math.min(325,y-35));plant(fx,Math.max(260,Math.min(360,y)));heart=false;update('✨ È nato un fiore!');sound()});
+$('spell').onclick=()=>{for(let i=0;i<6;i++)plant(20+Math.random()*600,265+Math.random()*90);update('🪄 Magia dei fiori!');sound()};
+$('kitty').onclick=()=>{cx=Math.max(25,Math.min(615,fx+35));cy=325;heart=true;update('🐱 Miao! Ti voglio bene!');sound(392)};
+$('rain').onclick=()=>{rain=!rain;update(rain?'🌈 Che bellissimo arcobaleno!':'☀️ È uscito il sole!');sound(660)};
+$('audio').onclick=()=>{muted=!muted;$('audio').textContent=muted?'🔇 Suoni':'🔊 Suoni';if(!muted)sound()};
+$('restart').onclick=()=>{reset();sound(440)};
+reset();
+})();
+</script></main></body></html>
