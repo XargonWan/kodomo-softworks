@@ -140,4 +140,8 @@ e.preventDefault();const button=document.querySelector(selector);if(button&&!but
 const hint=document.createElement('p');hint.textContent="⌨️ Frecce: balla · Spazio: giravolta · R: ricomincia · Tab: scegli un pulsante · Invio: attiva";hint.style.cssText='font:14px system-ui;text-align:center;padding:8px';(document.querySelector('main')||document.body).append(hint);
 })();
 </script>
+<script>
+// Keyboard shortcuts reuse the original on-screen controls.
+(()=>{const keys={"ArrowLeft":"#royalleft","ArrowRight":"#royalright","ArrowUp":"#royalspin","ArrowDown":"#royalspin"," ":"#royalspin","r":"#royalreset"};const aliases={w:'ArrowUp',a:'ArrowLeft',s:'ArrowDown',d:'ArrowRight'};document.addEventListener('keydown',e=>{if(e.ctrlKey||e.altKey||e.metaKey||e.isComposing||e.target.matches('input,textarea,select,[contenteditable=true]'))return;let k=e.key.length===1?e.key.toLowerCase():e.key;if(k===' '&&e.target.matches('button,a'))return;const selector=keys[aliases[k]||k];if(!selector)return;e.preventDefault();if(e.repeat&&!k.startsWith('Arrow')&&!aliases[k])return;document.querySelector(selector)?.click();});})();
+</script>
 </body></html>
