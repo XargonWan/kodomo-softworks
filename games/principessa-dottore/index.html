@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>La visita animata della principessa</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#fff0f8;color:#8b3968;font-family:system-ui,sans-serif}
+main{width:min(100%,720px);margin:auto;padding:16px;text-align:center}
+a{color:inherit}h1{font-size:clamp(23px,5vw,32px)}
+button{width:100%;padding:16px;background:#d94f98;color:white;border:0;border-radius:14px;font-size:21px;cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:3px solid #6b459d;outline-offset:3px}
+#docscene{width:100%;display:block}
+#speech{min-height:3em;font-size:clamp(19px,4vw,25px)}
+#docscene .doctor{transform:translateX(0px)}
+#docscene.play .doctor{animation:walk 12s forwards}
+#docscene.play .arm{animation:visit 12s forwards;transform-origin:235px 118px}
+#docscene.play .patch{animation:appear 12s forwards}
+#docscene.play .hearts{animation:appear 12s forwards}
+@keyframes walk{0%{transform:translateX(0)} 8%{transform:translate(-20px,-5px)} 16%{transform:translate(-40px,0)} 24%{transform:translate(-60px,-5px)} 32%,100%{transform:translate(-70px,0)}}
+@keyframes visit{0%,32%{transform:rotate(0)} 40%,48%,64%,72%{transform:rotate(45deg)} 44%,55%,68%,85%,100%{transform:rotate(0)}}
+@keyframes appear{0%,80%{opacity:0} 85%,100%{opacity:1}}
+</style>
+</head>
+<body>
+<main>
+<a href="../../">🏠 Tutti i giochi</a>
+<h1>👸 La visita animata della principessa</h1>
+<svg id="docscene" viewBox="0 0 340 220" role="img" aria-label="Il dottore cammina verso la principessa e la visita">
+<rect width="340" height="220" rx="14" fill="#ffe1f2"/>
+<rect y="180" width="340" height="40" fill="#d8c1f3"/>
+<rect x="20" y="15" width="70" height="60" rx="5" fill="#b9e5ff" stroke="white" stroke-width="5"/>
+<path d="M55 15 V75 M20 45 H90" stroke="white" stroke-width="4"/>
+<rect x="280" y="15" width="40" height="40" rx="6" fill="white"/>
+<path d="M300 23 V47 M288 35 H312" stroke="#e65d85" stroke-width="8"/>
+<rect x="10" y="115" width="140" height="65" rx="15" fill="white"/>
+<ellipse cx="70" cy="90" rx="29" ry="36" fill="#eac15e"/>
+<circle cx="70" cy="88" r="23" fill="#ffdbbf"/>
+<path d="M47 80 Q43 50 70 56 Q96 53 93 80 L70 66Z" fill="#eac15e"/>
+<path d="M48 61 L44 39 L59 48 L70 32 L82 48 L96 39 L92 61Z" fill="#ffda59"/>
+<circle cx="62" cy="86" r="3" fill="#5799d0"/><circle cx="78" cy="86" r="3" fill="#5799d0"/>
+<path d="M62 97 Q70 106 78 97" fill="none" stroke="#b75d80" stroke-width="2.5"/>
+<path d="M55 111 H85 L111 160 H29Z" fill="#f57eb9"/>
+<rect x="20" y="148" width="120" height="27" rx="10" fill="#dab7f5"/>
+<g class="doctor">
+<rect x="240" y="148" width="15" height="32" rx="5" fill="#58799b"/>
+<rect x="263" y="148" width="15" height="32" rx="5" fill="#58799b"/>
+<rect x="234" y="100" width="50" height="58" rx="9" fill="white" stroke="#b8c5d5"/>
+<circle cx="259" cy="77" r="25" fill="#ffdbbf"/>
+<path d="M234 72 Q229 43 259 48 Q286 45 284 72 L259 59 L244 67Z" fill="#865638"/>
+<circle cx="251" cy="77" r="3" fill="#594033"/><circle cx="267" cy="77" r="3" fill="#594033"/>
+<path d="M251 88 Q259 97 267 88" fill="none" stroke="#a76363" stroke-width="2"/>
+<g class="arm">
+<path d="M238 112 L220 140" stroke="white" stroke-width="13" stroke-linecap="round"/>
+<circle cx="220" cy="140" r="7" fill="#ffdbbf"/>
+<text id="instrument" x="195" y="145" font-size="24">🩺</text>
+</g>
+<path d="M280 112 L291 140" stroke="white" stroke-width="13" stroke-linecap="round"/>
+<path d="M247 100 V120 Q259 139 271 120 V100" stroke="#58799b" stroke-width="3" fill="none"/>
+</g>
+<g class="patch" opacity="0"><rect x="97" y="119" width="23" height="12" rx="5" fill="#ff85b8"/><text x="108" y="128" font-size="10" fill="white" text-anchor="middle">♥</text></g>
+<g class="hearts" opacity="0"><text x="105" y="50" font-size="32">💖</text><text x="35" y="30" font-size="25">✨</text></g>
+</svg>
+<h2 id="speech" aria-live="polite">👸 Aiutiamo la principessa!</h2>
+<button id="play" type="button">▶️ Inizia il cartone</button>
+</main>
+<script>
+(()=>{
+const scene=document.getElementById('docscene');
+const speech=document.getElementById('speech');
+const instrument=document.getElementById('instrument');
+const play=document.getElementById('play');
+let timers=[];
+function say(t){
+ speech.textContent=t;
+ try{
+  if('speechSynthesis' in window){
+   window.speechSynthesis.cancel();
+   const u=new SpeechSynthesisUtterance(t);
+   u.lang='it-IT';u.rate=.85;
+   window.speechSynthesis.speak(u);
+  }
+ }catch(e){}
+}
+function clear(){
+ timers.forEach(clearTimeout);
+ timers=[];
+ if('speechSynthesis' in window)window.speechSynthesis.cancel();
+}
+play.addEventListener('click',()=>{
+ clear();
+ scene.classList.remove('play');
+ void scene.getBoundingClientRect();
+ scene.classList.add('play');
+ instrument.textContent='🩺';
+ say('Ciao principessa! Eccomi!');
+ function later(ms,t,i){
+  timers.push(setTimeout(()=>{instrument.textContent=i;say(t)},ms));
+ }
+ later(3800,'Ascoltiamo il pancino.','🩺');
+ later(6500,'Una punturina magica per finta!','💉');
+ later(8800,'Ecco il tuo cerottino rosa!','🩹');
+ later(10800,'Grazie dottore!','💖');
+ play.textContent='🔄 Guarda ancora';
+});
+window.addEventListener('pagehide',clear);
+})();
+</script>
+</body></html>
