@@ -44,6 +44,7 @@
    button.textContent='♫ Avvia musica';button.setAttribute('aria-pressed','false');
  }
  let starting=false, auto=true;
+ try { auto=localStorage.getItem('kodomo-music')!=='paused'; } catch {}
  async function start(){
    if(playing || starting)return;
    starting=true;
@@ -63,15 +64,19 @@
    if(starting && audio){audio.resume().catch(()=>{});return;}
    start();
  }
+ document.addEventListener('pointerdown',unlock);
  document.addEventListener('pointerup',unlock);
+ document.addEventListener('touchend',unlock);
+ document.addEventListener('click',unlock);
  document.addEventListener('keydown',unlock);
  button.addEventListener('click',()=>{
-   auto=false;
-   if(playing){stop();return;}
+   if(playing){auto=false;try{localStorage.setItem('kodomo-music','paused')}catch{}stop();return;}
+   auto=true;try{localStorage.setItem('kodomo-music','playing')}catch{}
    if(starting && audio){audio.resume().catch(()=>{});return;}
    start();
  });
- start();
+ if(auto)start();
+ window.addEventListener('pageshow',()=>{if(auto && !playing)start();});
  window.addEventListener('pagehide',stop);
 })();
 </script>
