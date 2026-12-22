@@ -1,0 +1,66 @@
+<!doctype html><html lang="it"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Il Natale di Ariel e papà Tritone</title><style>body{margin:12px auto;max-width:680px;font-family:sans-serif;background:#f5eaff}button,select{cursor:pointer}a{display:inline-block;padding:12px;background:#ffb6df;border-radius:20px;color:#52245e;text-decoration:none;margin-bottom:8px}</style><a href="../../">🏠</a>
+<div id="sea" style="background:#d8f6ff;padding:10px;border-radius:20px;text-align:center">
+<select id="language"><option>Italiano</option><option>English</option><option>日本語</option></select>
+<canvas id="ocean" width="600" height="380" style="width:100%;border-radius:16px;touch-action:none"></canvas>
+<p id="talk" style="background:white;color:#7753a5;padding:10px;border-radius:12px;font-weight:bold">Buon Natale, Ariel! ❤️</p>
+<div id="controls" style="display:flex;flex-wrap:wrap;justify-content:center;gap:6px"></div>
+</div>
+<script>
+(()=>{
+const c=document.getElementById('ocean'),g=c.getContext('2d'),msg=document.getElementById('talk');
+let x=120,y=235,inside=true,lang=0,mute=false,audio,last=0,n=0,hug=0,food=0,opened=[],decor=0,old=[];
+const phrases=[['Buon Natale, Ariel!','Ti voglio bene, papà!','Apriamo un regalo!','Che bellissimo albero!','Mangiamo la torta insieme!','Nuotiamo insieme!','Benvenuta nel castello!'],['Merry Christmas, Ariel!','I love you, Daddy!','Let us open a present!','What a beautiful tree!','Let us eat cake together!','Let us swim together!','Welcome to the castle!'],['アリエル、メリークリスマス！','パパ、大好き！','プレゼントを開けよう！','きれいなツリーだね！','一緒にケーキを食べよう！','一緒に泳ごう！','お城へようこそ！']];
+function say(i){msg.textContent=phrases[lang][i];if(!mute&&window.speechSynthesis){try{speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(msg.textContent);u.lang=['it-IT','en-US','ja-JP'][lang];u.pitch=i===1?1.5:.85;speechSynthesis.speak(u)}catch(e){}}}
+function em(s,x,y,z){g.font=z+'px sans-serif';g.textAlign='center';g.fillText(s,x,y)}
+function oval(x,y,a,b,color){g.fillStyle=color;g.beginPath();g.ellipse(x,y,a,b,0,0,Math.PI*2);g.fill()}
+function mer(x,y,dad,t){g.save();g.translate(x,y);g.scale(dad?1.25:1,dad?1.25:1);g.rotate(Math.sin(t/450)*.06);
+for(let i=0;i<6;i++)oval(0,i*8,24-i*2,9,dad?'#219bbd':i%2?'#38cf83':'#1bab68');
+oval(-13,48,18,8,'#8de6bd');oval(13,48,18,8,'#8de6bd');
+oval(0,-38,30,34,dad?'#fff5dc':'#d92038');
+oval(0,-36,23,25,'#ffdbb8');
+oval(-9,-39,4,5,'#2699dc');oval(9,-39,4,5,'#2699dc');
+oval(-28,-7,8,15,'#ffdbb8');oval(28,-7,8,15,'#ffdbb8');
+oval(0,-8,22,15,dad?'#ffdbb8':'#ac73dc');
+em('⌣',0,-24,18);
+if(dad){oval(0,-20,17,14,'#fff9ed');em('👑',0,-65,36);em('🔱',42,3,58)}
+else{em('🐚',-10,-3,19);em('🐚',10,-3,19)}
+em('✨',10,30,18);g.restore()}
+function tone(f){if(!audio||mute||audio.state!=='running')return;let o=audio.createOscillator(),v=audio.createGain();o.frequency.value=f;v.gain.setValueAtTime(.035,audio.currentTime);v.gain.exponentialRampToValueAtTime(.001,audio.currentTime+.4);o.connect(v);v.connect(audio.destination);o.start();o.stop(audio.currentTime+.4)}
+function act(a,i){try{audio=audio||new(window.AudioContext||window.webkitAudioContext)();audio.resume()}catch(e){}
+if(a==='🏰'){inside=true;say(6)}
+if(a==='🌊'){inside=false;say(5)}
+if(a==='💬')say(0);
+if(a==='❤️'){hug=Date.now()+2500;say(1)}
+if(a==='🎄'){inside=true;decor=(decor+1)%13;say(3)}
+if(a==='🎂'){food=Date.now()+2500;say(4)}
+if(a==='🎁'){let j=i??Array.from({length:12},(_,i)=>i).find(i=>!opened.includes(i));if(j!==undefined&&!opened.includes(j)){opened.push(j);say(2)}}
+if(a==='⬅️')x=Math.max(40,x-20);
+if(a==='➡️')x=Math.min(440,x+20);
+if(a==='⬆️')y=Math.max(105,y-20);
+if(a==='⬇️')y=Math.min(285,y+20);
+if(a==='🔊'){mute=!mute;if(mute)window.speechSynthesis?.cancel()}
+if(a==='🔄'){opened=[];decor=0;x=120;y=235;inside=true;say(0)}
+tone(880)}
+function draw(t){let bg=g.createLinearGradient(0,0,0,380);bg.addColorStop(0,inside?'#b8b2f6':'#49c9ed');bg.addColorStop(1,inside?'#fbd0ec':'#327ab8');g.fillStyle=bg;g.fillRect(0,0,600,380);
+g.fillStyle=inside?'#e7c2ef':'#f9dfae';g.fillRect(0,315,600,65);
+if(inside){for(let i=0;i<3;i++){oval(100+i*200,75,45,62,'#d7ad72');oval(100+i*200,75,37,53,'#79d8ee');em('🐠',100+i*200,85,28)}
+em('🎄',460,265,185);em('⭐',460,100,36);
+for(let i=0;i<decor;i++)oval(460+Math.sin(i*2.4)*(12+i*4),130+i*10,6,6,['#ff658d','#ffe46c','#8bf5d4'][i%3]);
+em('🎂',70,160,50);em('🎀',300,50,45)}
+else{em('🏰',460,215,140);for(let i=0;i<7;i++)em(['🐠','🐟','🐬'][i%3],(t/30+i*90)%680-40,50+i*33,35)}
+for(let i=0;i<12;i++){let o=opened.includes(i);em(o?['🦄','🧸','🐰','🐚','🐬','🎀'][i%6]:'🎁',25+i*50,365-(o?Math.abs(Math.sin(t/250+i))*20:0),35)}
+mer(x,y,false,t);mer(x+(Date.now()<hug?48:95),y-12,true,t);
+if(Date.now()<hug)em('💗',x+35,y-95,42);
+if(Date.now()<food){em('🍰',x,y-8,28);em('🍰',x+95,y-15,28)}
+for(let i=0;i<14;i++)oval(i*47%600,350-(t/35+i*31)%350,4,4,'#ffffff88');
+if(t-last>520){last=t;tone([523,659,784,880,784,659,587,698,784,1047,784,523][n++%12])}
+let p=navigator.getGamepads?.()[0];if(p){if(t-(draw.pt||0)>130){draw.pt=t;if(p.axes[0]>.4)act('➡️');if(p.axes[0]<-.4)act('⬅️');if(p.axes[1]>.4)act('⬇️');if(p.axes[1]<-.4)act('⬆️')}['🎁','❤️','🎄','🌊'].forEach((a,i)=>{if(p.buttons[i]?.pressed&&!old[i])act(a);old[i]=p.buttons[i]?.pressed})}
+requestAnimationFrame(draw)}
+for(let a of ['🏰','🌊','💬','❤️','🎄','🎁','🎂','⬅️','⬆️','⬇️','➡️','🔊','🔄']){let b=document.createElement('button');b.textContent=a;b.style.cssText='font-size:27px;background:white;border:2px solid #b4a1e5;border-radius:14px;padding:10px;touch-action:manipulation';b.onclick=()=>act(a);document.getElementById('controls').append(b)}
+c.onclick=e=>{let b=c.getBoundingClientRect(),a=(e.clientX-b.left)*600/b.width,z=(e.clientY-b.top)*380/b.height;if(z>320)act('🎁',Math.min(11,Math.floor(a/50)));else if(a>390&&z<270)act(inside?'🎄':'🏰');else if(Math.abs(a-x-95)<40&&Math.abs(z-y)<80)act('💬');else{x=Math.max(40,Math.min(440,a));y=Math.max(105,Math.min(285,z))}};
+document.getElementById('language').onchange=e=>{lang=e.target.selectedIndex;say(0)};
+window.addEventListener('keydown',e=>{let a={ArrowLeft:'⬅️',ArrowRight:'➡️',ArrowUp:'⬆️',ArrowDown:'⬇️',' ':'💬',g:'🎁',h:'❤️',t:'🎄',m:'🌊',c:'🏰'}[e.key];if(a){e.preventDefault();act(a)}});
+try{audio=new(window.AudioContext||window.webkitAudioContext)();audio.resume().catch(()=>{})}catch(e){}
+requestAnimationFrame(draw);
+})();
+</script></html>
