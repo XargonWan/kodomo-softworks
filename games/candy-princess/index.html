@@ -17,7 +17,7 @@ body>div:first-of-type{box-sizing:border-box;width:100%}
 </div>
 <button id="spell" style="height:90px;padding:12px">🪄 Magia!</button>
 </div>
-<p id="message">Raccogli tutte le caramelle!</p>
+<button id="forest">🌳 Bosco magico</button> <button id="ride">🦄 Vola!</button><p id="message">Raccogli tutte le caramelle!</p>
 <button id="again" style="display:none;margin:auto;padding:12px">Gioca ancora!</button>
 </div>
 <style>
@@ -33,17 +33,18 @@ function note(f,delay=0,d=.15,v=.045){if(!audio)return;let a=audio.currentTime+d
 const melody=[523,659,784,659,587,698,880,698,659,784,1047,784,587,659,523,0];
 document.getElementById('music').onclick=()=>{sound();music=!music;document.getElementById('music').textContent=music?'🔊 Musica accesa':'🎵 Accendi la musica';if(music){step=0;timer=setInterval(()=>{let f=melody[step++%melody.length];if(f)note(f,0,.32,.022)},360)}else clearInterval(timer)};
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&music){clearInterval(timer);music=false;document.getElementById('music').textContent='🎵 Accendi la musica'}});
-function reset(){x=tx=300;y=ty=240;n=0;items=Array.from({length:15},(_,i)=>({x:45+(i%5)*125,y:65+Math.floor(i/5)*100,k:i%3}));document.getElementById('score').textContent='🍬 0 / 15';document.getElementById('message').textContent='Raccogli tutte le caramelle!';document.getElementById('again').style.display='none'}
+let forest=false,flying=false;function reset(){x=tx=300;y=ty=240;n=0;items=Array.from({length:15},(_,i)=>({x:45+(i%5)*125,y:65+Math.floor(i/5)*100,k:i%3}));document.getElementById('score').textContent='🍬 0 / 15';document.getElementById('message').textContent='Raccogli tutte le caramelle!';document.getElementById('again').style.display='none'}
 function circle(a,b,r,color){g.fillStyle=color;g.beginPath();g.arc(a,b,r,0,Math.PI*2);g.fill()}
 function emoji(s,a,b,size){g.font=size+'px sans-serif';g.textAlign='center';g.fillText(s,a,b)}
 function collect(a){items=items.filter(v=>v!==a);n++;note(880,0,.12);note(1320,.09,.2);document.getElementById('score').textContent='🍬 '+n+' / 15';if(n===15){[523,659,784,1047].forEach((f,i)=>note(f,i*.16,.4));document.getElementById('message').textContent='🎉 Bravissima! Hai vinto!';document.getElementById('again').style.display='block'}}
 function draw(){t++;g.fillStyle='#ffe0f4';g.fillRect(0,0,600,340);
 for(let i=0;i<8;i++){circle(i*90,10,60,i%2?'#e4bafa':'#bdebdc');circle(i*90+30,340,45,i%2?'#f5b5da':'#c6c4ff');emoji('🍭',i*85+15,38,38)}
 g.strokeStyle='#fff4fb';g.lineWidth=45;g.lineCap='round';g.beginPath();g.moveTo(0,170);g.bezierCurveTo(180,30,380,310,600,150);g.stroke();
-for(const a of items)emoji(['🍬','🍭','🍫'][a.k],a.x,a.y+Math.sin(t*.05+a.x)*4,32);
+if(forest){g.fillStyle='#b9e8ba';g.fillRect(0,0,600,340);for(let i=0;i<9;i++){g.fillStyle='#966b50';g.fillRect(i*72+12,30,12,95);circle(i*72+18,35,35,'#459b78');circle(i*72+18,15,24,'#72c995');emoji('🌸',i*72+20,315,24)}if(!flying)emoji('🦄',300,170,65);}
+for(const a of items)emoji(forest?'⭐':['🍬','🍭','🍫'][a.k],a.x,a.y+Math.sin(t*.05+a.x)*4,32);
 x+=(tx-x)*.15;y+=(ty-y)*.15;
 for(const a of [...items])if(Math.hypot(a.x-x,a.y-y)<28)collect(a);
-g.save();g.translate(x,y);
+if(forest&&flying){emoji('🦄',x,y+20,75);emoji('✨',x-45,y+25,24);}g.save();g.translate(x,y-(forest&&flying?30:0));
 g.fillStyle='#242032';g.beginPath();g.ellipse(0,-29,23,29,0,0,7);g.fill();
 g.fillStyle='#ed72b8';g.beginPath();g.moveTo(-11,-15);g.quadraticCurveTo(-15,0,-29,20);g.quadraticCurveTo(0,33,29,20);g.quadraticCurveTo(15,0,11,-15);g.fill();
 g.fillStyle='#ffb6e4';g.beginPath();g.moveTo(0,-10);g.lineTo(-15,21);g.quadraticCurveTo(0,27,15,21);g.fill();
@@ -59,7 +60,7 @@ function move(dx,dy){sound();tx=Math.max(28,Math.min(572,tx+dx*55));ty=Math.max(
 document.querySelectorAll('[data-d]').forEach(b=>{b.onclick=()=>move(...b.dataset.d.split(',').map(Number))});
 c.addEventListener('pointerdown',e=>{sound();let r=c.getBoundingClientRect();tx=Math.max(28,Math.min(572,(e.clientX-r.left)*600/r.width));ty=Math.max(55,Math.min(310,(e.clientY-r.top)*340/r.height))});
 document.getElementById('spell').onclick=()=>{sound();magic=40;[659,880,1175,1568].forEach((f,i)=>note(f,i*.08,.25));for(const a of [...items])if(Math.hypot(a.x-x,a.y-y)<130)collect(a)};
-document.getElementById('again').onclick=reset;reset();draw();
+const lang=new URLSearchParams(location.search).get('lang')||'it';const words=({it:['🌳 Bosco magico','🦄 Vola!','Raccogli le stelline!','🦄 Scendi'],en:['🌳 Magic forest','🦄 Fly!','Collect the stars!','🦄 Dismount'],ja:['🌳 魔法の森','🦄 飛ぼう！','星を集めよう！','🦄 降りる']})[lang]||['🌳 Bosco magico','🦄 Vola!','Raccogli le stelline!','🦄 Scendi'];const fb=document.getElementById('forest'),rb=document.getElementById('ride');fb.textContent=words[0];rb.textContent=words[1];fb.onclick=()=>{forest=true;flying=false;reset();rb.textContent=words[1];document.getElementById('message').textContent=words[2]};rb.onclick=()=>{if(!forest)fb.click();flying=!flying;rb.textContent=words[flying?3:1];magic=40};document.addEventListener('keydown',e=>{if(e.key.toLowerCase()==='f')rb.click()});let prev=[];let lastPad=0;function pad(){const p=navigator.getGamepads?.()[0];if(p){let now=performance.now();if(now-lastPad>160){let dx=(p.axes[0]>.4||p.buttons[15]?.pressed?1:0)-(p.axes[0]<-.4||p.buttons[14]?.pressed?1:0),dy=(p.axes[1]>.4||p.buttons[13]?.pressed?1:0)-(p.axes[1]<-.4||p.buttons[12]?.pressed?1:0);if(dx||dy){move(dx,dy);lastPad=now}}if(p.buttons[0]?.pressed&&!prev[0])document.getElementById('spell').click();if(p.buttons[1]?.pressed&&!prev[1])rb.click();prev=p.buttons.map(b=>b.pressed)}requestAnimationFrame(pad)}pad();document.getElementById('again').onclick=reset;reset();draw();
 </script>
 <p style="font:14px system-ui;text-align:center;padding:8px;color:inherit">⌨️ Frecce / WASD: movimento • Spazio / Invio: azione • M: musica (se disponibile) • R: ricomincia • Tab: seleziona pulsanti</p><style>button:focus-visible,a:focus-visible{outline:3px solid #7352b5;outline-offset:3px}</style><script id="keyboard-support">
 (()=>{
